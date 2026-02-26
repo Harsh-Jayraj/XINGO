@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zingo: Word Game with Leaderboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- How to Play Hover Icon -->
+    <div class="help-container">
+        <div class="help-icon">
+            <i class="fas fa-question"></i>
+            <div class="help-tooltip">
+                <h3>🎮 How to Play Zingo</h3>
+                <ul>
+                    <li><i class="fas fa-users"></i> <strong>Team Name:</strong> Enter your team name to start</li>
+                    <li><i class="fas fa-dice"></i> <strong>Reroll Letters:</strong> Click 🎲 to generate new letters</li>
+                    <li><i class="fas fa-hand-pointer"></i> <strong>Select & Place:</strong> Click a letter, then click an empty slot</li>
+                    <li><i class="fas fa-check-circle"></i> <strong>Validation:</strong> Words auto-check via dictionary API</li>
+                    <li><i class="fas fa-trophy"></i> <strong>Win:</strong> Complete all words correctly to win!</li>
+                </ul>
+                <div class="tip">💡 Tip: Letters turn gray after use</div>
+            </div>
+        </div>
+    </div>
+
+    <h1>ZINGO</h1>
+    <div class="subtitle">Be as fast as you can!</div>
+
+    <!-- Team Info in Top-Right Corner -->
+    <div class="team-info">
+        <input type="text" id="teamName" placeholder="Enter Team Name">
+        <button id="btnStart" onclick="game.startGame()">Start Game</button>
+        <div class="timer" id="timer">00:00</div>
+    </div>
+
+    <!-- Admin Panel (Hidden by default) -->
+    <div class="admin-panel" id="adminPanel">
+        <button onclick="game.toggleAdmin()" class="admin-toggle">
+            <i class="fas fa-cog"></i>
+        </button>
+        <div class="admin-content" id="adminContent">
+            <h3>Admin Panel</h3>
+            <input type="password" id="adminPassword" placeholder="Enter Password">
+            <button onclick="game.authenticateAdmin()">Login</button>
+            <div id="adminControls" style="display: none;">
+                <button onclick="game.exportToExcel()">
+                    <i class="fas fa-file-excel"></i> Export to Excel
+                </button>
+                <button onclick="game.viewLeaderboard()">
+                    <i class="fas fa-trophy"></i> View Leaderboard
+                </button>
+                <button onclick="game.clearDatabase()" class="danger-btn">
+                    <i class="fas fa-trash"></i> Clear All Records
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="generator-area">
+        <button id="btnRoll" onclick="game.rollLetters()" disabled>Reroll Letters 🎲</button>
+        <div id="gen1" class="gen-letter" onclick="game.selectLetter(this)">-</div>
+        <div id="gen2" class="gen-letter" onclick="game.selectLetter(this)">-</div>
+    </div>
+
+    <div id="gameBoard" class="board-container"></div>
+
+    <!-- Leaderboard Modal -->
+    <div id="leaderboardModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="game.closeModal()">&times;</span>
+            <h2><i class="fas fa-trophy"></i> Leaderboard</h2>
+            <div class="leaderboard-filters">
+                <input type="date" id="filterDate">
+                <button onclick="game.filterLeaderboard()">Filter</button>
+                <button onclick="game.resetLeaderboard()">Reset</button>
+            </div>
+            <div id="leaderboardContent"></div>
+        </div>
+    </div>
+
+    <div id="overlay">
+        <h2 style="font-size: 3rem; margin: 0; color: var(--secondary);">VICTORY!</h2>
+        <p id="overlay-msg" style="font-size: 1.5rem;"></p>
+        <button onclick="game.saveAndRestart()" style="margin-top:20px;">Save Score & Play Again</button>
+        <button onclick="location.reload()" style="margin-top:10px;">Play Again Without Saving</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="config.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
