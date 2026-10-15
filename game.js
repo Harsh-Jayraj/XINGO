@@ -1,5 +1,5 @@
 // Game configuration
-const API_BASE = "https://api.dictionaryapi.dev/api/v2/entries/en/";
+const API_BASE = "https://freedictionaryapi.com/api/v1/entries/en/";
 
 const starterWords = {
     3: ["CAT","DOG","BAT","SUN","RUN","EAT","TEA","SKY","FOX","BOX","JAR","LIP","MAP","NET","OWL","PEN","RAT","SEA","TOY","VAN","WAX","YAK","ZOO","HAT","CUP","KEY","BEE","ANT","CAR","DAD","MOM","FUN","GAP","HEN","ICE","JIG","KID","LOG","MUG","NUT","OIL","PIG","QUO","RED","SAD","TAP","URN","VET","WAX","YAM","ZIP"],
